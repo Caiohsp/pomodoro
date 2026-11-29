@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pomodoro</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="manifest" href="manifest.json">
+  <meta name="theme-color" content="#1e1e2e">
+  <link rel="icon" href="icon-192.png">
+</head>
+<body>
+  <main class="app">
+    <h1>Pomodoro</h1>
+
+    <!-- Modo atual: Foco, Pausa curta ou Pausa longa -->
+    <p id="modo" class="modo">Foco</p>
+
+    <!-- Tempo restante -->
+    <div id="tempo" class="tempo">25:00</div>
+
+    <!-- Botões de controle -->
+    <div class="botoes">
+      <button id="btn-iniciar">Iniciar</button>
+      <button id="btn-pausar">Pausar</button>
+      <button id="btn-resetar">Resetar</button>
+    </div>
+
+    <!-- Contador de ciclos concluídos -->
+    <p class="ciclos">Ciclos concluídos: <span id="ciclos">0</span></p>
+  </main>
+
+  <script src="script.js"></script>
+  <script>
+    // Registra o service worker (necessário para o app ser instalável)
+    if ("serviceWorker" in navigator) {
+      navigator.serviceWorker.register("sw.js");
+    }
+  </script>
+</body>
+</html>
